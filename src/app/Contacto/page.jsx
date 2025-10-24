@@ -7,17 +7,22 @@ const lexend = Lexend({
   subsets: ["latin"],
 });
 
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
 async function cargarTitulos() {
-    const res = await fetch('http://localhost:3001/titulo');
+    const res = await fetch(`${API}/titulo`, {
+        mode: 'cors'
+    });
     const dataTitulos = await res.json();
     return dataTitulos;
     
 }
 
 async function cargarContactoDatos(){
-const res = await fetch('http://localhost:3001/contacto');
-const dataDatos = res.json();
+const res = await fetch(`${API}/contacto`, {
+    mode: 'cors'
+});
+const dataDatos = await res.json();
 return dataDatos;
 }
 

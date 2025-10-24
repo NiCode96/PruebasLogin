@@ -1,14 +1,17 @@
 "use client";
 import Crard from "@/componentes/Cards";
 
+// Base de la API configurable por entorno (dev/prod)
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+
 async function CargarTitulos() {
-  const res = await fetch("http://localhost:3001/titulo");
+  const res = await fetch(`${API}/titulo`);
   const dataTitulos = await res.json();
   return dataTitulos;
 }
 
 async function cargarProyectos() {
-  const res = await fetch("http://localhost:3001/proyectos");
+  const res = await fetch(`${API}/proyectos`);
   const dataProyectos = await res.json();
   return dataProyectos;
 }

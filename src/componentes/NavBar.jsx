@@ -2,9 +2,10 @@
 import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 
 const navigation = [
-  { name: 'Atenciones', href: '#', current: true },
-  { name: 'Publicaciones', href: '#', current: false },
-  { name: 'Tarifas', href: '#', current: false },
+  { name: 'Atenciones', href: '/AgendaProceso', current: true },
+   { name: 'Tarifas', href: '/Precios', current: false },
+  { name: '', href: '#', current: false },
+ 
 ]
 
 function classNames(...classes) {

@@ -25,7 +25,7 @@ const WEEK_DAYS = [
 // Configuración de intervalo de atención en minutos
 const SLOT_MINUTES = 45; // 45 min por bloque
 
-// ⚠️ TODO: Reemplazar estas ventanas por la calendarización real
+// TODO: Reemplazar estas ventanas por la calendarización real
 const PROFESSIONAL_WINDOWS = {
   1: [{ start: "08:00", end: "20:00" }], // Lunes
   2: [{ start: "08:00", end: "20:00" }], // Martes
@@ -160,7 +160,7 @@ export default function Page() {
       try {
         setLoadingRes(true);
         const ymd = dateToYMD(selectedDate);
-        const url = `/api/agenda/reservas?professionalId=${professionalId}&date=${ymd}`;
+        const url = `http://localhost:3001/reservas/horarios-ocupados/${ymd}`;
         const res = await fetch(url);
         if (!res.ok) throw new Error('No se pudieron cargar reservas');
         const data = await res.json();
@@ -186,7 +186,7 @@ export default function Page() {
     return () => { ignore = true; };
   }, [selectedDate, professionalId]);
 
-  // ⚠️ TODO: aquí podrías consultar un backend para traer las ventanas
+  // TODO: aquí podrías consultar un backend para traer las ventanas
   const windowsForDay = PROFESSIONAL_WINDOWS[selectedDay] || [];
 
   const allSlots = useMemo(() => generateDaySlots(SLOT_MINUTES), []);
@@ -228,7 +228,7 @@ export default function Page() {
 
     try {
       const payload = {
-        nombre: nombre.trim(),
+        nombre_paciente: nombre.trim(),
         rut: rut.trim(),
         telefono: telefono.trim(),
         email: email.trim(),
@@ -236,7 +236,7 @@ export default function Page() {
         hora: minutesToHHMM(selectedSlot.start),
       };
 
-      const res = await fetch("/api/agenda/reservar", {
+      const res = await fetch("http://localhost:3001/reservas/reservar-horario", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -302,6 +302,7 @@ export default function Page() {
 
   // Aquí deberías llamar a tu backend para crear la preferencia de pago
   // y obtener la URL de Mercado Pago
+  // opcion agregar botón mercado pago
   const handlePagar = async () => {
     try {
       const response = await fetch("/api/mercadopago/preferencia", {
@@ -316,6 +317,7 @@ export default function Page() {
           hora: minutesToHHMM(selectedSlot.start),
         }),
       });
+
 
       const data = await response.json();
       if (data.init_point) {
@@ -339,7 +341,7 @@ export default function Page() {
       {/* Botón para volver */}
       <button
         onClick={() => router.push("/")}
-        className="mb-6 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded-2xl shadow transition-all duration-200"
+        className="mb-6 bg-rose-200 hover:bg-rose-500 text-gray-800 font-semibold py-2 px-6 rounded-2xl shadow transition-all duration-200"
       >
         ← Volver a la portada
       </button>
@@ -488,7 +490,7 @@ export default function Page() {
             >
               {slot.label}
               {slot.reserved && (
-                <span className="absolute top-1 right-2 text-[10px] uppercase tracking-wide">Ocupado</span>
+                <span className="absolute top-1 right-2 text-[6px] uppercase tracking-wide">Agendado</span>
               )}
             </button>
           );
@@ -516,14 +518,14 @@ export default function Page() {
         <h2 className="text-2xl font-bold text-rose-600 text-center mb-2">Reserva tu hora</h2>
         <p className="text-center text-pink-600 mb-4">Completa tus datos para agendar tu atención</p>
         <div>
-          <label className="block text-sm font-semibold text-rose-700 mb-1">Nombre</label>
+          <label className="block text-sm font-semibold text-rose-700 mb-1">Nombre y apellidos</label>
           <input
             type="text"
             value={nombre}
             onChange={e => setNombre(e.target.value)}
             className="block w-full rounded-xl border-rose-200 focus:border-rose-400 focus:ring-rose-300 shadow-sm py-2 px-3"
             required
-            placeholder="Ej: Camila"
+            placeholder="Ej: Camila González Nuñez"
           />
         </div>
         <div>
@@ -534,7 +536,7 @@ export default function Page() {
             onChange={e => setRut(e.target.value)}
             className="block w-full rounded-xl border-rose-200 focus:border-rose-400 focus:ring-rose-300 shadow-sm py-2 px-3"
             required
-            placeholder="Ej: 12345678-9"
+            placeholder="Ej: Sin puntos, solo guión y dígito verificador: 12345678-9"
           />
         </div>
         <div>
@@ -545,7 +547,7 @@ export default function Page() {
             onChange={e => setTelefono(e.target.value)}
             className="block w-full rounded-xl border-rose-200 focus:border-rose-400 focus:ring-rose-300 shadow-sm py-2 px-3"
             required
-            placeholder="Ej: +56912345678"
+            placeholder="Ej: 912345678"
           />
         </div>
         <div>
@@ -570,7 +572,7 @@ export default function Page() {
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
               </svg>
-              Procesando...
+              agendando hora...
             </span>
           ) : (
             "Confirmar hora"
@@ -605,17 +607,38 @@ export default function Page() {
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10m-9 4h6m-7 4h8a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
-            Agregar a mi Google Calendar
+            Agrega tu hora a Google Calendar
           </a>
         </div>
       )}
 
-      {/* Notas para integraciones */}
-      <div className="mt-8 text-xs text-gray-500 space-y-1">
-        <p>• Cambia las ventanas horarias en <code>PROFESSIONAL_WINDOWS</code> para reflejar la calendarización real.</p>
-        <p>• Ajusta la duración de cada bloque con <code>SLOT_MINUTES</code> (p. ej., 20, 30, 60).</p>
-        <p>• Integra con tu API (POST/GET) en <code>handleConfirm</code> y donde se obtiene <code>windowsForDay</code>.</p>
-        <p>• Este formulario envía <code>nombre</code> y <code>correo</code> al backend en <code>/api/agenda/reservar</code> para crear la reunión Meet y bloquear el slot.</p>
+      {/**
+       ========================
+       NOTAS PARA INTEGRACIONES (MANTENCIÓN)
+       - Cambia las ventanas horarias en PROFESSIONAL_WINDOWS para reflejar la calendarización real.
+       - Ajusta la duración de cada bloque con SLOT_MINUTES (p. ej., 20, 30, 60).
+       - Integra con tu API (POST/GET) en handleConfirm y donde se obtiene windowsForDay.
+       - Este formulario envía nombre, rut, teléfono y correo al backend en /api/agenda/reservar para crear la reunión Meet y bloquear el slot.
+       ========================
+      */}
+
+      {/* Mensajes informativos para pacientes/usuarios */}
+      <div className="mx-auto mt-8 max-w-xl rounded-2xl border border-rose-200 bg-rose-50 p-4 text-rose-900 shadow-sm">
+        <h3 className="mb-2 text-base font-semibold">Importante</h3>
+        <ul className="list-disc space-y-1 pl-5 text-sm">
+          <li>
+            Revisa tu <strong>correo electrónico</strong> para confirmar la hora y recibir el enlace a la videollamada.
+          </li>
+          <li>
+            Si no puedes asistir, por favor <strong>cancela con 24 horas de anticipación</strong>.
+          </li>
+          <li>
+            Los <strong>reagendamientos</strong> se realizan desde esta misma plataforma usando tu misma información.
+          </li>
+          <li>
+            Ante dudas, responde el correo de confirmación o contáctanos desde la sección de <strong>Contacto</strong>.
+          </li>
+        </ul>
       </div>
     </div>
   );

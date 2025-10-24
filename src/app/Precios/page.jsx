@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Pricing() {
   const plans = [
     {
@@ -9,15 +11,18 @@ export default function Pricing() {
       accent: "text-rose-600",
       li: "text-gray-600",
       tick: "text-rose-600",
-      btn: "text-rose-600 ring-1 ring-inset ring-rose-200 hover:ring-rose-300",
+      btn: "bg-rose-600 hover:bg-rose-700 text-white focus-visible:outline-rose-600",
       dark: false,
+      popular: false,
+      tag: null,
       feats: [
         "Duración: 45 minutos",
         "Sesión online vía videollamada",
-        "TEspacio seguro para conocerte, compartir tus motivos de consulta y explorar tus objetivos",
+        "Espacio seguro para conocerte, compartir tus motivos de consulta y explorar tus objetivos",
         "Atención orientada a mujeres, desde una mirada clínica y empática",
-        "Modalidad online | Confidencialidad garantizada"
-        
+        "Modalidad online | Confidencialidad garantizada",
+        "Recordatorio de sesión por correo",
+        "Plan de trabajo personalizado tras evaluación inicial"
       ],
     },
     {
@@ -29,15 +34,19 @@ export default function Pricing() {
       accent: "text-rose-600",
       li: "text-gray-600",
       tick: "text-rose-600",
-      btn: "text-rose-600 ring-1 ring-inset ring-rose-200 hover:ring-rose-300",
+      btn: "bg-rose-600 hover:bg-rose-700 text-white focus-visible:outline-rose-600",
       dark: false,
+      popular: true,
+      tag: "Más elegido",
       feats: [
         "Duración: 45 minutos",
         "Sesión online vía videollamada",
-        "TEspacio seguro para conocerte, compartir tus motivos de consulta y explorar tus objetivos",
+        "Espacio seguro para conocerte, compartir tus motivos de consulta y explorar tus objetivos",
         "Atención orientada a mujeres, desde una mirada clínica y empática",
         "Modalidad online | Confidencialidad garantizada",
         "Incluye boleta para reembolso",
+        "Prioridad para reagendar dentro de la semana",
+        "Material de apoyo entre sesiones (si aplica)"
       ],
     },
   ];
@@ -53,7 +62,7 @@ export default function Pricing() {
           Atención profesional, confidencial y con enfoque clínico femenino.
         </p>
       </div>
-      <p className="mx-auto mt-6 max-w-2xl text-center text-lg font-medium text-pretty text-gray-600 sm:text-xl/8">
+      <p className="mx-auto mt-6 max-w-2xl text-justify text-lg font-medium text-pretty text-gray-600 sm:text-xl/8">
         Acompañamiento especializado para ansiedad, estrés, autoestima, relaciones y etapas del ciclo vital femenino (PMS/PMDD, embarazo y posparto si aplica). Modalidad online, segura y confidencial.
       </p>
 
@@ -65,10 +74,15 @@ export default function Pricing() {
               key={p.id}
               className={
                 p.dark
-                  ? "relative rounded-3xl bg-gray-900 p-8 shadow-2xl ring-1 ring-gray-900/10 sm:p-10 flex flex-col h-full" // Background color for dark card + flex column + full height
-                  : "rounded-3xl bg-white/60 p-8 ring-1 ring-gray-900/10 sm:mx-8 sm:p-10 lg:mx-0 flex flex-col h-full" // Background color for light card + flex column + full height
+                  ? "relative rounded-3xl bg-gray-900 p-8 shadow-2xl ring-1 ring-gray-900/10 sm:p-10 flex flex-col h-full transition hover:shadow-[0_12px_40px_rgba(0,0,0,0.35)] hover:-translate-y-0.5"
+                  : "relative rounded-3xl bg-white/60 supports-[backdrop-filter]:backdrop-blur p-8 ring-1 ring-gray-900/10 sm:mx-8 sm:p-10 lg:mx-0 flex flex-col h-full transition hover:shadow-xl hover:-translate-y-0.5"
               }
             >
+              {p.popular && (
+                <span className="absolute -top-3 right-4 inline-flex items-center rounded-full bg-gradient-to-r from-rose-500 to-pink-500 px-3 py-1 text-xs font-semibold text-white shadow-lg">
+                  {p.tag}
+                </span>
+              )}
               <div className="flex-1">
                 <h3 id={`tier-${p.id}`} className={`text-base/7 font-semibold ${p.accent}`}>
                   {/* Título del plan - editable */}
@@ -84,7 +98,7 @@ export default function Pricing() {
                     {p.price}
                   </span>
                   <span
-                    className={`text-base ${
+                    className={`text-sm tracking-wide ${
                       p.dark ? "text-gray-400" : "text-gray-500"
                     }`}
                   >
@@ -93,7 +107,7 @@ export default function Pricing() {
                   </span>
                 </p>
                 <p
-                  className={`mt-6 text-base/7 ${
+                  className={`mt-6 text-base/7 text-justify ${
                     p.dark ? "text-gray-300" : "text-gray-600"
                   }`}
                 >
@@ -133,18 +147,23 @@ export default function Pricing() {
               </div>
 
               {/* Botón */}
-              <a
-                href="#"
+              <Link
+                href="/Agenda"
                 aria-describedby={`tier-${p.id}`}
-                className={`mt-8 block rounded-md px-3.5 py-2.5 text-center text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                  p.btn // p.btn controls the text and ring color (borders)
-                } ${p.dark ? "sm:mt-10" : "sm:mt-10"}`}
+                className={`mt-8 inline-flex h-12 w-full items-center justify-center rounded-xl px-6 text-sm font-semibold shadow-md transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 ${p.btn} ${p.dark ? "sm:mt-10" : "sm:mt-10"}`}
               >
-                {/* Texto del botón - editable */}
                 Agendar sesión
-              </a>
+              </Link>
+              <p className={`mt-2 text-[11px] ${p.dark ? "text-gray-400" : "text-gray-500"}`}>
+                Respuesta en menos de 24 horas. Sesiones online, confidenciales.
+              </p>
             </div>
           ))}
+        </div>
+        <div className="mx-auto mt-12 max-w-3xl text-center text-sm text-gray-500">
+          <p>
+            * Los valores informados corresponden a sesiones individuales de 45 minutos. Emisión de boleta disponible para reembolso (según cobertura). Esta atención no reemplaza servicios de urgencia. Si estás en riesgo, comunícate con tu red de apoyo o llama al 131.
+          </p>
         </div>
       </div>
     </section>

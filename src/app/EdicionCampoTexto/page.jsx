@@ -1,5 +1,9 @@
 "use client"
+
 import { useState } from "react";
+
+// Base de la API configurable por entorno (dev/prod)
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
 export default function EdicionCampoTexto(){
     const [formData, setFormData] = useState({
@@ -18,7 +22,14 @@ export default function EdicionCampoTexto(){
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log("Datos del formulario:", formData);
-        // Aquí luego se hará el fetch PUT/POST para actualizar datos en el servidor
+        fetch(`${API}/campos/editar`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        })
+          .then(res => res.json())
+          .then(data => console.log("Respuesta del servidor:", data))
+          .catch(err => console.error("Error al actualizar campo:", err));
     };
 
     return(

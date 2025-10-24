@@ -1,6 +1,7 @@
 import Dashboard from "./dashboard/layout";
 import Portada from "./Portada/page";
 import SobreNosotros from "./SobreNosotros/page";
+import SeccionPublicaciones from "./SeccionPublicaciones/page";
 import PortafolioProyectos from "./PortafolioProyectos/page";
 import Contacto from "./Contacto/page";
 import Footer from "./Footer/page";
@@ -19,6 +20,8 @@ export default function Home(){
       <SobreNosotros/>
      
       <SeccionEleccion/>
+
+      <SeccionPublicaciones/>
 
       <Precios/>
 

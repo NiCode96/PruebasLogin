@@ -1,13 +1,16 @@
 import Image from "next/image";
 
+// Base de la API configurable por entorno (dev/prod)
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+
 async function cargarTitulos() {
-  const res = await fetch("http://localhost:3001/titulo");
+  const res = await fetch(`${API}/titulo`);
   const dataTitulos = await res.json();
   return dataTitulos;
 }
 
 async function cargarTextos() {
-  const res = await fetch("http://localhost:3001/textos");
+  const res = await fetch(`${API}/textos`);
   const textodata = await res.json();
   return textodata;
 }
@@ -36,12 +39,12 @@ export default async function SobreNosotros() {
 {/** CONTENEDOR DE PRIMERA IMAGEN */}
 {/**--------------------------------- */}
 
-        <div className="flex justify-center p-8 col-span-1 ml-30 ">
+        <div className="flex justify-center p-8 col-span-1 ml-20 ">
           <Image
             alt="Imagen1"
-            src={"/image.png"}
-            width={300}
-            height={500}
+            src={"/denis.png"}
+            width={500}
+            height={300}
             className="rounded-2xl hidden md:block"
           />
         </div>
@@ -67,7 +70,7 @@ export default async function SobreNosotros() {
 
           {/**Texto Quienes Somos */}
           {textoQuienesSomos && (
-            <p className="text-2xl   md:pr-10 md:mr-40">
+            <p className="text-2xl text-justify md:pr-10 md:mr-12">
               {textoQuienesSomos.contenido}
             </p>
           )}
@@ -91,7 +94,7 @@ export default async function SobreNosotros() {
           {/** Que Hacemos **/}
           {quehacemos && (
             <h1
-              className="text-3xl ml-10 md:ml-38 font-bold md:text-5xl flex   text-rose-600"
+              className="text-3xl ml-10 md:ml-28 font-bold md:text-5xl flex   text-rose-600"
             >
               {quehacemos.titulo}
             </h1>
@@ -101,8 +104,8 @@ export default async function SobreNosotros() {
           {/**Texto Que Hacemos */}
           {textoQueHacemos && (
             <p
-              className="text-2xl flex justify-center 
-            pl-10  pr-8 md:pl-40"
+              className="text-2xl text-justify 
+            pl-10  pr-8 md:pl-28"
             >
               {textoQueHacemos.contenido}
             </p>

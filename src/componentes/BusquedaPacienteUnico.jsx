@@ -1,6 +1,6 @@
 import "server-only";
 
-const BASE = "http://localhost:3001";
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
 export async function obtenerPacientes({ rut }) {
   const common = { cache: "no-store" };
@@ -14,11 +14,11 @@ export async function obtenerPacientes({ rut }) {
     };
 
     // 1) intento con /pacientes/contieneRut
-    let res = await fetch(`${BASE}/pacientes/contieneRut`, payload);
+    let res = await fetch(`${API}/pacientes/contieneRut`, payload);
 
     // 2) si no existe esa ruta (404), reintenta sin prefijo: /contieneRut
     if (res.status === 404) {
-      res = await fetch(`${BASE}/contieneRut`, payload);
+      res = await fetch(`${API}/contieneRut`, payload);
     }
 
     if (!res.ok) {
@@ -31,12 +31,12 @@ export async function obtenerPacientes({ rut }) {
     const data = await res.json().catch(() => []);
     return Array.isArray(data) ? data : [];
   } else {
-    const res = await fetch(`${BASE}/pacientes`, common).catch(() => null);
+    const res = await fetch(`${API}/pacientes`, common).catch(() => null);
     if (res && res.ok) {
       return await res.json();
     }
     // Fallback por si la lista general también está montada en raíz
-    const res2 = await fetch(`${BASE}/`, common);
+    const res2 = await fetch(`${API}/`, common);
     if (!res2.ok) {
       const errText = await res2.text().catch(() => "(sin cuerpo)");
       throw new Error(
